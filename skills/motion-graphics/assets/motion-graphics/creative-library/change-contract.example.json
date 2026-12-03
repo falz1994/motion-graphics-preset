@@ -1,0 +1,54 @@
+{
+  "task": {
+    "title": "Correct the sample-selection composition",
+    "intent": "change",
+    "target": "The population-to-sample scene and its handoff"
+  },
+  "scope": {
+    "allowedTargets": [
+      "compositions/frames/sample-selection.html",
+      "editorial/scene-plan.json"
+    ],
+    "nonGoals": [
+      "Do not redesign unrelated scenes",
+      "Do not add audit tooling or documentation unrelated to the requested correction"
+    ],
+    "firstMaterialAction": "Correct the selection ring alignment and its safe-zone framing after inspecting the existing scene."
+  },
+  "targetResolution": {
+    "workspace": ".",
+    "selectedPath": ".",
+    "kind": "hyperframes-composition",
+    "markers": ["hyperframes.json", "compositions/"],
+    "selectionReason": "This is the only project in the workspace with a HyperFrames manifest and scene compositions matching the requested population-to-sample sequence.",
+    "requiredChangePaths": ["compositions/frames/sample-selection.html", "index.html"],
+    "baseline": "Record the current git HEAD before the first material edit; use filesystem-before only for a new unversioned project."
+  },
+  "requirements": [
+    {
+      "id": "R1",
+      "request": "Correct misaligned elements in the sample-selection frame.",
+      "targets": ["compositions/frames/sample-selection.html"],
+      "observableOutcome": "The ring, selected units and caption anchor share the intended visual axis at the delivery resolution.",
+      "verification": ["Before/after snapshot at the same timestamp and 1080x1920 viewport"],
+      "status": "planned",
+      "evidence": []
+    },
+    {
+      "id": "R2",
+      "request": "Preserve the visual handoff into the next beat.",
+      "targets": ["compositions/frames/sample-selection.html", "editorial/scene-plan.json"],
+      "observableOutcome": "The selected group exits on the same vector used by the next scene without a reset or decorative fade.",
+      "verification": ["Snapshots before, during and after the handoff", "HyperFrames check"],
+      "status": "planned",
+      "evidence": []
+    }
+  ],
+  "judgment": {
+    "mode": "light",
+    "maxCorrectionRounds": 2,
+    "dualReview": "explicit-only",
+    "verdict": "pending",
+    "notes": "Judge the original request against the actual diff and visual evidence."
+  }
+}

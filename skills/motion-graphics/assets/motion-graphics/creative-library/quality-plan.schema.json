@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.hyperframes/educational-editorial-quality-plan.schema.json",
+  "title": "HyperFrames educational editorial quality plan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["project", "routing", "style", "beats", "pilot", "ledgers", "gates"],
+  "properties": {
+    "project": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "audience", "format"],
+      "properties": {
+        "title": { "type": "string", "minLength": 1 },
+        "audience": { "type": "string", "minLength": 1 },
+        "format": { "type": "string", "minLength": 1 }
+      }
+    },
+    "routing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["styleMatching", "motionQA", "manimGX", "reason"],
+      "properties": {
+        "styleMatching": { "enum": ["native", "reference-matched"] },
+        "motionQA": { "enum": ["standard", "intensive"] },
+        "manimGX": { "enum": ["not-needed", "considered", "selected"] },
+        "reason": { "type": "string", "minLength": 1 }
+      }
+    },
+    "style": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "signatureFeatures"],
+      "properties": {
+        "source": { "type": "string", "minLength": 1 },
+        "signatureFeatures": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 5,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "rule", "beatIds"],
+            "properties": {
+              "name": { "type": "string", "minLength": 1 },
+              "rule": { "type": "string", "minLength": 1 },
+              "beatIds": {
+                "type": "array",
+                "minItems": 1,
+                "items": { "type": "string", "minLength": 1 }
+              }
+            }
+          }
+        }
+      }
+    },
+    "beats": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "role", "buys", "visualProof", "handoff"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "role": { "enum": ["hook", "build", "turn", "proof", "payoff", "close"] },
+          "buys": { "type": "string", "minLength": 1 },
+          "visualProof": { "type": "string", "minLength": 1 },
+          "handoff": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "pilot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sceneIds", "hardestBeatId", "samples", "reviewer", "model", "status", "verdict", "approvalEvidence"],
+      "properties": {
+        "sceneIds": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 2,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "hardestBeatId": { "type": "string", "minLength": 1 },
+        "samples": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["sceneId", "phase", "at", "evidence"],
+            "properties": {
+              "sceneId": { "type": "string", "minLength": 1 },
+              "phase": { "enum": ["establishment", "transformation", "payoff", "handoff"] },
+              "at": { "type": "number", "minimum": 0 },
+              "evidence": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        "reviewer": { "type": "string", "minLength": 1 },
+        "model": { "type": "string", "minLength": 1 },
+        "status": { "enum": ["planned", "passed", "blocked"] },
+        "verdict": { "enum": ["PENDIENTE", "APROBADO", "CORREGIR", "BLOQUEADO", "INCONCLUSO"] },
+        "approvalEvidence": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+      }
+    },
+    "ledgers": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["style", "factCheck", "credits", "evaluation"],
+      "properties": {
+        "style": { "type": "string", "minLength": 1 },
+        "factCheck": { "type": "string", "minLength": 1 },
+        "credits": { "type": "string", "minLength": 1 },
+        "evaluation": { "type": "string", "minLength": 1 }
+      }
+    },
+    "gates": {
+      "type": "array",
+      "minItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "status", "evidence"],
+        "properties": {
+          "id": { "enum": ["Q0", "Q1", "Q2", "Q3", "Q4", "Q5"] },
+          "status": { "enum": ["planned", "passed", "blocked"] },
+          "evidence": { "type": "string", "minLength": 1 }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.hyperframes/temporal-audit.schema.json",
+  "title": "HyperFrames temporal and visual coverage audit",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "delivery", "scenes"],
+  "properties": {
+    "version": { "const": 1 },
+    "delivery": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["duration", "width", "height", "fps", "maxStaticHoldSeconds", "minimumInkCoveragePct"],
+      "properties": {
+        "duration": { "type": "number", "exclusiveMinimum": 0 },
+        "width": { "type": "integer", "minimum": 1 },
+        "height": { "type": "integer", "minimum": 1 },
+        "fps": { "type": "number", "exclusiveMinimum": 0 },
+        "maxStaticHoldSeconds": { "type": "number", "exclusiveMinimum": 0 },
+        "minimumInkCoveragePct": { "type": "number", "minimum": 0, "maximum": 100 }
+      }
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "start", "end", "isFinal", "samples", "cameraArrivals", "staticIntervals"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "start": { "type": "number", "minimum": 0 },
+          "end": { "type": "number", "exclusiveMinimum": 0 },
+          "isFinal": { "type": "boolean" },
+          "samples": { "type": "array", "minItems": 3 },
+          "cameraArrivals": { "type": "array" },
+          "staticIntervals": { "type": "array" }
+        }
+      }
+    }
+  }
+}

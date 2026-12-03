@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "contractVersion": 1,
+  "status": "confirmed",
+  "request": {
+    "literal": "Investiga el tema y escribe únicamente el guion. No hagas storyboard ni video todavía.",
+    "objective": "Entregar un guion educativo documentado sin iniciar producción visual.",
+    "deliverableNow": "investigación y SCRIPT.md",
+    "audience": "público general",
+    "duration": "por definir",
+    "format": "guion escrito",
+    "visualDirection": "no autorizada en esta fase"
+  },
+  "scope": {
+    "allowedActions": ["research", "script"],
+    "forbiddenActions": ["brief", "storyboard", "visual-direction", "pilot", "composition", "render", "audio", "publish", "delegation", "scaffold"],
+    "allowedPaths": ["SCRIPT.md", "FACTCHECK.md", "research/"],
+    "nonGoals": ["No crear storyboard", "No editar composiciones", "No renderizar"],
+    "acceptanceCriteria": ["SCRIPT.md cubre la tesis y la secuencia aprobadas", "Las afirmaciones actuales tienen fuente"]
+  },
+  "clarification": {
+    "materialAmbiguities": [],
+    "questionsAsked": [],
+    "answers": []
+  },
+  "confirmation": {
+    "mode": "explicit-request",
+    "evidence": "únicamente el guion; no hagas storyboard ni video todavía",
+    "confirmedAt": "2026-10-30T12:00:00-06:00"
+  },
+  "changeControl": {
+    "supersedes": null,
+    "reason": "Contrato inicial",
+    "reconfirmOn": ["cambiar el entregable de esta fase", "añadir una acción prohibida", "ampliar allowedPaths", "crear audio o publicar"]
+  }
+}

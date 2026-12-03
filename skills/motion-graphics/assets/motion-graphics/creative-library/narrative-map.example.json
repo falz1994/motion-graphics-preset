@@ -1,0 +1,48 @@
+{
+  "audience": {
+    "startingKnowledge": ["The viewer knows the broad topic but not its internal vocabulary."],
+    "learningGoal": "The viewer can explain the central mechanism and why it matters."
+  },
+  "thesis": "The mechanism becomes understandable when its parts are introduced in causal order.",
+  "terms": [
+    {
+      "id": "central-mechanism",
+      "label": "central mechanism",
+      "firstScene": "01-introduction",
+      "definition": "The specific process the video will explain.",
+      "shortForms": ["the mechanism", "it"]
+    },
+    {
+      "id": "supporting-part",
+      "label": "supporting part",
+      "firstScene": "02-components",
+      "definition": "A component that enables the central mechanism to act.",
+      "shortForms": ["the part", "it"]
+    }
+  ],
+  "scenes": [
+    {
+      "id": "01-introduction",
+      "hasNarration": true,
+      "viewerKnows": [],
+      "introduces": ["central-mechanism"],
+      "subjectAnchors": ["central mechanism"],
+      "newIdea": "Name the question and define the central mechanism before using a short form for it.",
+      "handoff": "The next scene asks which parts make that mechanism work."
+    },
+    {
+      "id": "02-components",
+      "hasNarration": true,
+      "viewerKnows": ["central-mechanism"],
+      "introduces": ["supporting-part"],
+      "subjectAnchors": ["central mechanism", "supporting part"],
+      "newIdea": "Show the first causal relation between the mechanism and a supporting part.",
+      "handoff": "The next scene follows that relation through one observable change."
+    }
+  ],
+  "captionNarrationRelation": "verbatim-split",
+  "coldRead": {
+    "status": "pending",
+    "notes": "Read narration and captions in scene order without visuals; rewrite every sentence whose subject, term or causal link cannot be recovered from earlier material."
+  }
+}

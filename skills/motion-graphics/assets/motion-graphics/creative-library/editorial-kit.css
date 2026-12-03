@@ -1,0 +1,96 @@
+:root {
+  --hf-editorial-ink: currentColor;
+  --hf-editorial-muted: color-mix(in srgb, currentColor 38%, transparent);
+  --hf-editorial-grid: color-mix(in srgb, currentColor 12%, transparent);
+  --hf-editorial-grid-major: color-mix(in srgb, currentColor 23%, transparent);
+  --hf-editorial-accent: currentColor;
+  --hf-editorial-alert: #ff5a4e;
+  --hf-editorial-line: 2px;
+  --hf-editorial-safe-top: 96px;
+  --hf-editorial-safe-right: 72px;
+  --hf-editorial-safe-bottom: 340px;
+  --hf-editorial-safe-left: 72px;
+}
+
+.hf-editorial-stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.hf-editorial-world {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: var(--hf-world-width, 100%);
+  height: var(--hf-world-height, 100%);
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.hf-editorial-grid-minor,
+.hf-editorial-grid-major,
+.hf-editorial-rail,
+.hf-editorial-bracket,
+.hf-editorial-connector {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+
+.hf-editorial-grid-minor {
+  stroke: var(--hf-editorial-grid);
+  stroke-width: 1;
+}
+
+.hf-editorial-grid-major {
+  stroke: var(--hf-editorial-grid-major);
+  stroke-width: 1;
+}
+
+.hf-editorial-rail,
+.hf-editorial-bracket,
+.hf-editorial-connector {
+  stroke: var(--hf-editorial-ink);
+  stroke-width: var(--hf-editorial-line);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hf-editorial-connector[data-purpose="alert"] {
+  stroke: var(--hf-editorial-alert);
+}
+
+.hf-editorial-unit {
+  color: var(--hf-editorial-ink);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.hf-editorial-unit[data-state="inactive"] {
+  opacity: 0.24;
+}
+
+.hf-editorial-unit[data-state="selected"] {
+  color: var(--hf-editorial-accent);
+}
+
+.hf-editorial-unit[data-state="alert"] {
+  color: var(--hf-editorial-alert);
+}
+
+.hf-editorial-safe-zone {
+  position: absolute;
+  top: var(--hf-editorial-safe-top);
+  right: var(--hf-editorial-safe-right);
+  bottom: var(--hf-editorial-safe-bottom);
+  left: var(--hf-editorial-safe-left);
+  pointer-events: none;
+}
+
+.hf-editorial-caption-track {
+  position: absolute;
+  right: var(--hf-editorial-safe-right);
+  bottom: 72px;
+  left: var(--hf-editorial-safe-left);
+  z-index: 20;
+}

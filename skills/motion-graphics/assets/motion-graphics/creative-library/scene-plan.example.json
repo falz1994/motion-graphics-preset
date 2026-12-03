@@ -1,0 +1,63 @@
+{
+  "id": "sample-selection",
+  "message": "A useful sample preserves the structure of the population.",
+  "protagonist": "A field of person pictograms and the subset selected from it",
+  "visualVerb": "filter",
+  "payoff": "The selected group retains the visible proportions of the full field",
+  "world": {
+    "metaphor": "A continuous data field crossed by a selection lens",
+    "continuityAnchor": "The same field grid and selection rail continue into the next scene"
+  },
+  "primitives": [
+    { "name": "person pictogram", "meaning": "one member of the population" },
+    { "name": "selection ring", "meaning": "the sampling operation" },
+    { "name": "rail", "meaning": "the route from population to sample" },
+    { "name": "red exclusion mark", "meaning": "bias or incorrect exclusion only" }
+  ],
+  "phases": {
+    "build": { "at": 0, "duration": 2.2, "action": "Populate the field in reading order" },
+    "demonstrate": { "at": 2.2, "duration": 2.8, "action": "Move the selection ring and separate the chosen subset" },
+    "resolve": { "at": 5, "duration": 1.4, "action": "Align population and sample so their proportions can be compared" }
+  },
+  "camera": {
+    "mode": "follow",
+    "poses": [
+      {
+        "at": 0,
+        "target": "population-field",
+        "reason": "Establish the complete universe before selection",
+        "box": { "x": 120, "y": 220, "width": 840, "height": 900 }
+      },
+      {
+        "at": 2.2,
+        "target": "selection-ring",
+        "reason": "Follow the causal action that creates the subset",
+        "box": { "x": 380, "y": 430, "width": 420, "height": 520 }
+      },
+      {
+        "at": 5,
+        "target": "comparison",
+        "reason": "Pull back to reveal whether the subset preserves the structure",
+        "box": { "x": 80, "y": 160, "width": 920, "height": 1120 }
+      }
+    ]
+  },
+  "captions": {
+    "track": "captions-main",
+    "independent": true
+  },
+  "safeZone": { "x": 72, "y": 96, "width": 936, "height": 1484 },
+  "registry": {
+    "searched": true,
+    "selected": "pan-stations",
+    "reason": "The field and extracted sample occupy authored stations joined by one lateral camera move"
+  },
+  "assets": [
+    {
+      "localPath": "assets/icons/people.svg",
+      "meaning": "population units",
+      "source": "Project-owned SVG family",
+      "license": "Project asset"
+    }
+  ]
+}

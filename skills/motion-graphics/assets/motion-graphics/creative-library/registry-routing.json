@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "rule": "Search the live HyperFrames registry again before installation; this file is a curated intent router, not a frozen catalog.",
+  "routes": {
+    "spatial-camera": [
+      {
+        "name": "pan-stations",
+        "type": "component",
+        "useWhen": "The story moves laterally through connected, labeled stations in one authored world."
+      },
+      {
+        "name": "scroll-camera-story",
+        "type": "component",
+        "useWhen": "A long spatial narrative needs successive camera landings."
+      },
+      {
+        "name": "pull-back-reveal",
+        "type": "component",
+        "useWhen": "The payoff is a larger system or scale hidden by the initial framing."
+      },
+      {
+        "name": "ui-focus-zoom",
+        "type": "component",
+        "useWhen": "A real interface element must become the temporary subject of the explanation."
+      }
+    ],
+    "meaningful-transitions": [
+      {
+        "name": "type-match-cut",
+        "type": "component",
+        "useWhen": "The same word or typographic geometry carries meaning between scenes."
+      },
+      {
+        "name": "whip-pan-cut",
+        "type": "component",
+        "useWhen": "A shared movement vector connects outgoing and incoming subjects."
+      },
+      {
+        "name": "zoom-through-transition",
+        "type": "component",
+        "useWhen": "The camera must pass through one object to reveal the next scale or layer."
+      }
+    ],
+    "data-story": [
+      {
+        "name": "chart-story",
+        "type": "component",
+        "useWhen": "One chart must build in reading order and land exact supplied values."
+      },
+      {
+        "name": "animated-bar-chart",
+        "type": "component",
+        "useWhen": "A compact deterministic comparison needs bar growth and value callouts."
+      },
+      {
+        "name": "data-chart",
+        "type": "block",
+        "useWhen": "A complete bar-plus-line editorial chart is the main scene."
+      },
+      {
+        "name": "mk-line-graph",
+        "type": "block",
+        "useWhen": "One or two series need a traced line and labels at the draw front."
+      },
+      {
+        "name": "mk-progress-stat",
+        "type": "block",
+        "useWhen": "A count-up must terminate in a geometrically confirmed progress value."
+      }
+    ],
+    "semantic-svg": [
+      {
+        "name": "svg-stroke-trace",
+        "type": "component",
+        "useWhen": "An authored semantic path must draw, hold and optionally fill."
+      },
+      {
+        "name": "icon-morph-beat",
+        "type": "component",
+        "useWhen": "A pictogram changes between two authored semantic states."
+      },
+      {
+        "name": "icon-swap",
+        "type": "component",
+        "useWhen": "A restrained state change genuinely requires two different icons."
+      }
+    ],
+    "systems-and-flows": [
+      {
+        "name": "flowchart",
+        "type": "block",
+        "useWhen": "A real decision tree, not decorative UI, is the visual protagonist."
+      },
+      {
+        "name": "us-map-flow",
+        "type": "block",
+        "useWhen": "Geographic origin-destination relationships are central to the claim."
+      }
+    ],
+    "kinetic-type": [
+      {
+        "name": "kinetic-type-swap",
+        "type": "component",
+        "useWhen": "Changing one phrase or term is itself the argument."
+      },
+      {
+        "name": "line-swap",
+        "type": "component",
+        "useWhen": "A short line replacement must stay synchronized with a visual state change."
+      }
+    ]
+  }
+}

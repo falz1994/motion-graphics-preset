@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.hyperframes/review-plan.schema.json",
+  "title": "HyperFrames independent review plan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "phase", "taskClass", "visualMode", "scope", "dimensions", "creativeDirection", "producer", "requiredRoles", "executions", "finalDecision"],
+  "properties": {
+    "version": { "const": 4 },
+    "phase": { "enum": ["planned", "completed"] },
+    "taskClass": {
+      "enum": ["consulta", "investigacion", "diagnostico", "microcambio", "cambio-acotado", "produccion", "juicio-explicito"]
+    },
+    "visualMode": { "enum": ["preserve", "transform"] },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["affectedScenes", "affectedFiles", "touchesRootTimeline", "changesTiming", "changesCamera", "changesRender", "reconstructsComposition", "continuationOfOpenRequest"],
+      "properties": {
+        "affectedScenes": { "type": "integer", "minimum": 0 },
+        "affectedFiles": { "type": "integer", "minimum": 0 },
+        "touchesRootTimeline": { "type": "boolean" },
+        "changesTiming": { "type": "boolean" },
+        "changesCamera": { "type": "boolean" },
+        "changesRender": { "type": "boolean" },
+        "reconstructsComposition": { "type": "boolean" },
+        "continuationOfOpenRequest": { "type": "boolean" }
+      }
+    },
+    "dimensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["script", "facts", "visual", "motion", "technical"],
+      "properties": {
+        "script": { "type": "boolean" },
+        "facts": { "type": "boolean" },
+        "visual": { "type": "boolean" },
+        "motion": { "type": "boolean" },
+        "technical": { "type": "boolean" }
+      }
+    },
+    "producer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "provider", "model", "status", "evidence"],
+      "properties": {
+        "kind": { "enum": ["main", "hf_producer", "hf_scene_transformer"] },
+        "provider": { "enum": ["session-selected", "session-main"] },
+        "model": { "enum": ["session-selected", "session-main"] },
+        "invocationIds": { "type": "array", "uniqueItems": true, "items": { "type": "string", "minLength": 3 } },
+        "status": { "enum": ["pending", "completed", "failed"] },
+        "evidence": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+      }
+    },
+    "creativeDirection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "provider", "model", "status", "evidence"],
+      "properties": {
+        "kind": { "enum": ["none", "hf_art_director"] },
+        "provider": { "enum": ["none", "session-selected"] },
+        "model": { "enum": ["none", "session-selected"] },
+        "invocationId": { "type": "string", "minLength": 3 },
+        "status": { "enum": ["not-required", "pending", "completed", "failed"] },
+        "evidence": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+      }
+    },
+    "requiredRoles": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "enum": ["script-reviewer", "visual-reviewer", "technical-reviewer", "final-judge", "adversarial-judge"]
+      }
+    },
+    "executions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["role", "tool", "provider", "model", "independentContext", "status", "verdict", "evidence"],
+        "properties": {
+          "role": {
+            "enum": ["script-reviewer", "visual-reviewer", "technical-reviewer", "final-judge", "adversarial-judge"]
+          },
+          "tool": {
+            "type": "string", "minLength": 1
+          },
+          "provider": { "type": "string", "minLength": 1 },
+          "model": { "type": "string", "minLength": 1 },
+          "invocationId": { "type": "string", "minLength": 3 },
+          "independentContext": { "const": true },
+          "status": { "enum": ["pending", "completed", "failed"] },
+          "verdict": { "enum": ["PENDIENTE", "APROBADO", "CORREGIR", "BLOQUEADO", "INCONCLUSO"] },
+          "evidence": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+        }
+      }
+    },
+    "finalDecision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["verdict", "round"],
+      "properties": {
+        "verdict": { "enum": ["PENDIENTE", "APROBADO", "CORREGIR", "BLOQUEADO"] },
+        "round": { "type": "integer", "minimum": 0, "maximum": 2 },
+        "judgeInvocationId": { "type": "string", "minLength": 3 }
+      }
+    }
+  }
+}

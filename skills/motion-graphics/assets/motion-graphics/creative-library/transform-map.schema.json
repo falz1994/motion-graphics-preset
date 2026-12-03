@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.hyperframes/transform-map.schema.json",
+  "title": "HyperFrames visual transformation map",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "mode", "request", "baselineEvidence", "sharedFoundation", "pilot", "waves", "limits"],
+  "properties": {
+    "version": { "const": 1 },
+    "mode": { "const": "transform" },
+    "request": { "type": "string", "minLength": 1 },
+    "baselineEvidence": { "type": "array", "minItems": 3, "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
+    "sharedFoundation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["owner", "spec", "files"],
+      "properties": {
+        "owner": { "const": "hf_art_director" },
+        "spec": { "const": "editorial/VISUAL-TRANSFORM-SPEC.md" },
+        "files": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "minLength": 1 } }
+      }
+    },
+    "pilot": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["owner", "sceneIds", "reviewer", "status", "verdict", "beforeEvidence", "afterEvidence"],
+      "properties": {
+        "owner": { "const": "hf_art_director" },
+        "sceneIds": { "type": "array", "minItems": 1, "maxItems": 2, "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
+        "reviewer": { "const": "hf_visual_reviewer" },
+        "status": { "enum": ["planned", "passed", "blocked"] },
+        "verdict": { "enum": ["PENDIENTE", "APROBADO", "CORREGIR", "BLOQUEADO", "INCONCLUSO"] },
+        "beforeEvidence": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+        "afterEvidence": { "type": "array", "minItems": 3, "items": { "type": "string", "minLength": 1 } }
+      }
+    },
+    "waves": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "status", "scenes"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "status": { "enum": ["planned", "running", "completed", "blocked"] },
+          "scenes": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 4,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["sceneId", "owner", "files", "visualMetaphor", "cameraPurpose", "motionFunctions", "samples"],
+              "properties": {
+                "sceneId": { "type": "string", "minLength": 1 },
+                "owner": { "const": "hf_scene_transformer" },
+                "files": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
+                "visualMetaphor": { "type": "string", "minLength": 1 },
+                "cameraPurpose": { "type": "string", "minLength": 1 },
+                "motionFunctions": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["reveal", "reframe", "hierarchy", "connect", "emphasize"] } },
+                "samples": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": ["establishment", "transformation", "payoff"],
+                  "properties": {
+                    "establishment": { "type": "string", "minLength": 1 },
+                    "transformation": { "type": "string", "minLength": 1 },
+                    "payoff": { "type": "string", "minLength": 1 }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["maxCorrectionRounds", "maxParallelScenes", "requirePilotApproval", "sceneAgentsMayEditSharedFoundation"],
+      "properties": {
+        "maxCorrectionRounds": { "const": 2 },
+        "maxParallelScenes": { "type": "integer", "minimum": 1, "maximum": 4 },
+        "requirePilotApproval": { "const": true },
+        "sceneAgentsMayEditSharedFoundation": { "const": false }
+      }
+    }
+  }
+}

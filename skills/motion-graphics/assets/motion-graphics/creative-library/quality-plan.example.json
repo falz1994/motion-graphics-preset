@@ -1,0 +1,79 @@
+{
+  "project": {
+    "title": "Population and sample",
+    "audience": "People with no technical background",
+    "format": "Vertical 1080x1920, silent, caption-led"
+  },
+  "routing": {
+    "styleMatching": "native",
+    "motionQA": "standard",
+    "manimGX": "not-needed",
+    "reason": "The explanation is a procedural data-field diagram; HTML/SVG and the editorial kit express it more directly than a mathematical or 3D subscene."
+  },
+  "style": {
+    "source": "Project-owned editorial data-field grammar",
+    "signatureFeatures": [
+      {
+        "name": "Semantic selection lens",
+        "rule": "The same ring selects, separates and compares units; it never becomes a generic card or decoration.",
+        "beatIds": ["population", "sample"]
+      },
+      {
+        "name": "Continuous data world",
+        "rule": "One grid and rail carry the camera between scenes, with cuts only when the concept changes state.",
+        "beatIds": ["hook", "population", "sample"]
+      }
+    ]
+  },
+  "beats": [
+    {
+      "id": "hook",
+      "role": "hook",
+      "buys": "The viewer understands that population and sample are related but not interchangeable.",
+      "visualProof": "A full field appears before a ring extracts only part of it.",
+      "handoff": "The field remains in place as the camera follows the ring into the population beat."
+    },
+    {
+      "id": "population",
+      "role": "build",
+      "buys": "The viewer understands that population means the complete universe of units.",
+      "visualProof": "Every pictogram joins the same field and the camera pulls back to reveal its full extent.",
+      "handoff": "The selection ring enters the established field without a reset."
+    },
+    {
+      "id": "sample",
+      "role": "proof",
+      "buys": "The viewer understands that a sample is a selected subset, not a second population.",
+      "visualProof": "The ring encloses and physically separates a subset while the original field remains visible.",
+      "handoff": "The extracted units continue along the rail into the method beat."
+    }
+  ],
+  "pilot": {
+    "sceneIds": ["sample"],
+    "hardestBeatId": "sample",
+    "samples": [
+      { "sceneId": "sample", "phase": "establishment", "at": 0.4, "evidence": "editorial/evidence/pilot-sample-establishment.png" },
+      { "sceneId": "sample", "phase": "transformation", "at": 3.2, "evidence": "editorial/evidence/pilot-sample-transformation.png" },
+      { "sceneId": "sample", "phase": "payoff", "at": 5.8, "evidence": "editorial/evidence/pilot-sample-payoff.png" }
+    ],
+    "reviewer": "visual-reviewer",
+    "model": "session-selected",
+    "status": "planned",
+    "verdict": "PENDIENTE",
+    "approvalEvidence": []
+  },
+  "ledgers": {
+    "style": "editorial/quality/STYLE.md",
+    "factCheck": "editorial/quality/FACTCHECK.md",
+    "credits": "editorial/quality/CREDITS.md",
+    "evaluation": "editorial/quality/EVALUACION-CALIDAD.md"
+  },
+  "gates": [
+    { "id": "Q0", "status": "planned", "evidence": "FACTCHECK.md and CREDITS.md will identify every claim and local asset." },
+    { "id": "Q1", "status": "planned", "evidence": "Two look frames will test the field, selection lens and captions." },
+    { "id": "Q2", "status": "planned", "evidence": "Storyboard and scene plans record the visual proof and handoff for every beat." },
+    { "id": "Q3", "status": "planned", "evidence": "The sample extraction and its camera handoff will be built before the remaining scenes." },
+    { "id": "Q4", "status": "planned", "evidence": "HyperFrames check plus snapshots at build, transform, payoff and each camera arrival." },
+    { "id": "Q5", "status": "planned", "evidence": "EVALUACION-CALIDAD.md will list measured results, defects and remaining risks." }
+  ]
+}

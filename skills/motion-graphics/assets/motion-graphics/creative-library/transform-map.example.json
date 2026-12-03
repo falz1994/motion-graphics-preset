@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "mode": "transform",
+  "request": "Reimaginar agresivamente el lenguaje visual sin cambiar guion, hechos, captions ni timings.",
+  "baselineEvidence": [
+    "editorial/evidence/baseline-establishment.png",
+    "editorial/evidence/baseline-transformation.png",
+    "editorial/evidence/baseline-payoff.png"
+  ],
+  "sharedFoundation": {
+    "owner": "hf_art_director",
+    "spec": "editorial/VISUAL-TRANSFORM-SPEC.md",
+    "files": [
+      "compositions/visual-foundation.css",
+      "compositions/visual-foundation.js"
+    ]
+  },
+  "pilot": {
+    "owner": "hf_art_director",
+    "sceneIds": ["scene-01"],
+    "reviewer": "hf_visual_reviewer",
+    "status": "planned",
+    "verdict": "PENDIENTE",
+    "beforeEvidence": ["editorial/evidence/baseline-scene-01.png"],
+    "afterEvidence": [
+      "editorial/evidence/pilot-scene-01-establishment.png",
+      "editorial/evidence/pilot-scene-01-transformation.png",
+      "editorial/evidence/pilot-scene-01-payoff.png"
+    ]
+  },
+  "waves": [
+    {
+      "id": "wave-01",
+      "status": "planned",
+      "scenes": [
+        {
+          "sceneId": "scene-02",
+          "owner": "hf_scene_transformer",
+          "files": ["compositions/frames/scene-02.html"],
+          "visualMetaphor": "El sistema se ensambla como un campo espacial continuo, no como tarjetas.",
+          "cameraPurpose": "La cámara revela causalidad y escala al atravesar las capas del sistema.",
+          "motionFunctions": ["reveal", "reframe", "connect"],
+          "samples": {
+            "establishment": "editorial/evidence/scene-02-establishment.png",
+            "transformation": "editorial/evidence/scene-02-transformation.png",
+            "payoff": "editorial/evidence/scene-02-payoff.png"
+          }
+        }
+      ]
+    }
+  ],
+  "limits": {
+    "maxCorrectionRounds": 2,
+    "maxParallelScenes": 4,
+    "requirePilotApproval": true,
+    "sceneAgentsMayEditSharedFoundation": false
+  }
+}

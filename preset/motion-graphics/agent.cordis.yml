@@ -1,0 +1,10 @@
+# El runtime activo se resuelve desde DSH_RUNTIME_ROOT, el ejecutable o PATH.
+# Se hereda el estándar instalado; no se incluyen modelos ni credenciales.
+- id: motion-graphics-base
+  name: ./inherit-composition.js
+  config:
+    path: runtime:standard
+    patches: []
+
+- id: motion-graphics-prompt
+  name: ./video-prompt.js

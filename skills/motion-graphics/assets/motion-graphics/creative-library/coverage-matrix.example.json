@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "contractRequirements": ["R1", "R2"],
+  "scenes": ["sample-selection"],
+  "entries": [
+    {
+      "requirementId": "R1",
+      "sceneId": "sample-selection",
+      "observable": "The selection ring, units and caption anchor share the intended axis.",
+      "status": "planned",
+      "evidence": [],
+      "reviewerRole": "visual-reviewer"
+    },
+    {
+      "requirementId": "R2",
+      "sceneId": "sample-selection",
+      "observable": "The selected group exits on the handoff vector used by the next beat.",
+      "status": "planned",
+      "evidence": [],
+      "reviewerRole": "technical-reviewer"
+    }
+  ]
+}

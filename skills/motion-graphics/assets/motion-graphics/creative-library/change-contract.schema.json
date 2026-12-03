@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.hyperframes.dev/change-contract.schema.json",
+  "title": "HyperFrames binding change contract",
+  "type": "object",
+  "required": ["task", "scope", "targetResolution", "requirements", "judgment"],
+  "properties": {
+    "task": {
+      "type": "object",
+      "required": ["title", "intent", "target"],
+      "properties": {
+        "title": { "type": "string", "minLength": 1 },
+        "intent": { "enum": ["change", "diagnosis", "question", "research"] },
+        "target": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    },
+    "scope": {
+      "type": "object",
+      "required": ["allowedTargets", "nonGoals", "firstMaterialAction"],
+      "properties": {
+        "allowedTargets": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+        "nonGoals": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "firstMaterialAction": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    },
+    "targetResolution": {
+      "type": "object",
+      "required": ["workspace", "selectedPath", "kind", "markers", "selectionReason", "requiredChangePaths", "baseline"],
+      "properties": {
+        "workspace": { "type": "string", "minLength": 1 },
+        "selectedPath": { "type": "string", "minLength": 1 },
+        "kind": { "enum": ["hyperframes-composition", "video-project", "motion-composition", "new-project"] },
+        "markers": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+        "selectionReason": { "type": "string", "minLength": 1 },
+        "requiredChangePaths": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+        "baseline": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    },
+    "requirements": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "request", "targets", "observableOutcome", "verification", "status", "evidence"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^R[1-9][0-9]*$" },
+          "request": { "type": "string", "minLength": 1 },
+          "targets": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+          "observableOutcome": { "type": "string", "minLength": 1 },
+          "verification": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+          "status": { "enum": ["planned", "passed", "blocked"] },
+          "evidence": { "type": "array", "items": { "type": "string", "minLength": 1 } }
+        },
+        "additionalProperties": false
+      }
+    },
+    "judgment": {
+      "type": "object",
+      "required": ["mode", "maxCorrectionRounds", "dualReview", "verdict", "notes"],
+      "properties": {
+        "mode": { "enum": ["light"] },
+        "maxCorrectionRounds": { "type": "integer", "minimum": 1, "maximum": 2 },
+        "dualReview": { "enum": ["explicit-only"] },
+        "verdict": { "enum": ["pending", "approved", "correct", "blocked"] },
+        "notes": { "type": "string" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

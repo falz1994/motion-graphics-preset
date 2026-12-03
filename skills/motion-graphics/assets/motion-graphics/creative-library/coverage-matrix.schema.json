@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.hyperframes/coverage-matrix.schema.json",
+  "title": "HyperFrames requirement and scene coverage matrix",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "contractRequirements", "scenes", "entries"],
+  "properties": {
+    "version": { "const": 1 },
+    "contractRequirements": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^R[1-9][0-9]*$" }
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "entries": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["requirementId", "sceneId", "observable", "status", "evidence", "reviewerRole"],
+        "properties": {
+          "requirementId": { "type": "string", "pattern": "^R[1-9][0-9]*$" },
+          "sceneId": { "type": "string", "minLength": 1 },
+          "observable": { "type": "string", "minLength": 1 },
+          "status": { "enum": ["planned", "passed", "blocked"] },
+          "evidence": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+          "reviewerRole": { "enum": ["script-reviewer", "visual-reviewer", "technical-reviewer", "final-judge"] }
+        }
+      }
+    }
+  }
+}

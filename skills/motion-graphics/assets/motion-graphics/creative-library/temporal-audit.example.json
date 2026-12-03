@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "delivery": {
+    "duration": 6.4,
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "maxStaticHoldSeconds": 1.8,
+    "minimumInkCoveragePct": 5
+  },
+  "scenes": [
+    {
+      "id": "sample-selection",
+      "start": 0,
+      "end": 6.4,
+      "isFinal": true,
+      "samples": [
+        {
+          "phase": "establishment",
+          "at": 0.4,
+          "evidence": "editorial/evidence/sample-establishment.png",
+          "meaningfulChange": "The complete population field is established.",
+          "inkCoveragePct": 28,
+          "primarySubjectVisible": true,
+          "captionOverlap": false,
+          "safeZoneViolations": 0
+        },
+        {
+          "phase": "transformation",
+          "at": 3.2,
+          "evidence": "editorial/evidence/sample-transformation.png",
+          "meaningfulChange": "The selection ring separates a subset from the field.",
+          "inkCoveragePct": 35,
+          "primarySubjectVisible": true,
+          "captionOverlap": false,
+          "safeZoneViolations": 0
+        },
+        {
+          "phase": "payoff",
+          "at": 5.8,
+          "evidence": "editorial/evidence/sample-payoff.png",
+          "meaningfulChange": "Population and sample proportions are visible together.",
+          "inkCoveragePct": 32,
+          "primarySubjectVisible": true,
+          "captionOverlap": false,
+          "safeZoneViolations": 0
+        }
+      ],
+      "cameraArrivals": [
+        { "at": 3.2, "target": "selection-ring", "evidence": "editorial/evidence/sample-transformation.png" }
+      ],
+      "staticIntervals": []
+    }
+  ]
+}

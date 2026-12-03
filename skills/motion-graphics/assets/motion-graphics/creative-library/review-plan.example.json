@@ -1,0 +1,89 @@
+{
+  "version": 4,
+  "phase": "planned",
+  "taskClass": "produccion",
+  "visualMode": "preserve",
+  "scope": {
+    "affectedScenes": 3,
+    "affectedFiles": 3,
+    "touchesRootTimeline": true,
+    "changesTiming": true,
+    "changesCamera": false,
+    "changesRender": false,
+    "reconstructsComposition": false,
+    "continuationOfOpenRequest": false
+  },
+  "dimensions": {
+    "script": true,
+    "facts": true,
+    "visual": true,
+    "motion": true,
+    "technical": true
+  },
+  "producer": {
+    "kind": "hf_producer",
+    "provider": "session-selected",
+    "model": "session-selected",
+    "status": "pending",
+    "evidence": []
+  },
+  "creativeDirection": {
+    "kind": "none",
+    "provider": "none",
+    "model": "none",
+    "status": "not-required",
+    "evidence": []
+  },
+  "requiredRoles": [
+    "script-reviewer",
+    "visual-reviewer",
+    "technical-reviewer",
+    "final-judge"
+  ],
+  "executions": [
+    {
+      "role": "script-reviewer",
+      "tool": "hf_script_reviewer",
+      "provider": "session-selected",
+      "model": "session-selected",
+      "independentContext": true,
+      "status": "pending",
+      "verdict": "PENDIENTE",
+      "evidence": []
+    },
+    {
+      "role": "visual-reviewer",
+      "tool": "visual-reviewer",
+      "provider": "session-selected",
+      "model": "session-selected",
+      "independentContext": true,
+      "status": "pending",
+      "verdict": "PENDIENTE",
+      "evidence": []
+    },
+    {
+      "role": "technical-reviewer",
+      "tool": "hf_technical_reviewer",
+      "provider": "session-selected",
+      "model": "session-selected",
+      "independentContext": true,
+      "status": "pending",
+      "verdict": "PENDIENTE",
+      "evidence": []
+    },
+    {
+      "role": "final-judge",
+      "tool": "hf_final_judge",
+      "provider": "session-selected",
+      "model": "session-selected",
+      "independentContext": true,
+      "status": "pending",
+      "verdict": "PENDIENTE",
+      "evidence": []
+    }
+  ],
+  "finalDecision": {
+    "verdict": "PENDIENTE",
+    "round": 0
+  }
+}
