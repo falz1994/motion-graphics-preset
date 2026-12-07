@@ -2,6 +2,8 @@
 
 Preset para DeepSeek Harness (DSH) y skill portable para ayudar a agentes de IA a planificar, producir y revisar videos con HyperFrames. Reúne prácticas de dirección por beat, motion que explica, composición editable, revisión visual y verificación de preview y render.
 
+Sincronizado el 2026-12-07 desde la instalación local del preset HyperFrames Educativo (prompt consolidado v10, con flujo editorial de guiones); ver [docs/portabilidad.md](docs/portabilidad.md) para lo que se porta y lo que no.
+
 ## Elige tu punto de entrada
 
 | Si usas… | Componente |
